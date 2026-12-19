@@ -1,0 +1,1 @@
+import{g as e,p as m}from"./index-wReQ52sy.js";const a=(o=1,s=10)=>e("/room/list",{page:o,size:s}),r=o=>m("/room/create",o),c=o=>m(`/room/${o}/join`),n=o=>m(`/room/${o}/leave`),g=o=>e(`/room/${o}/members`),i=(o,s=50)=>e(`/room/${o}/messages`,{limit:s});export{g as a,n as b,r as c,i as g,c as j,a as l};

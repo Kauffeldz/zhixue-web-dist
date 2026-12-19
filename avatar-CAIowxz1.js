@@ -1,0 +1,1 @@
+function e(t){if(!t)return"";const r=t.trim();return r?/^(https?:|data:|blob:|file:)/i.test(r)||r.startsWith("/uploads/")||r.startsWith("/")?r:`/uploads/${r.replace(/^\/+/,"")}`:""}function s(t){return e(t)}export{s as a,e as r};

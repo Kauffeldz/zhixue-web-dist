@@ -1,0 +1,1 @@
+import{g as e,b as a,p as t,d as i}from"./index-wReQ52sy.js";const c=(s={})=>e("/mistake/list",s),k=s=>t("/mistake",s),r=s=>a("/mistake",s),m=s=>i(`/mistake/${s}`),p=s=>t(`/mistake/${s}/review-correct`);export{k as c,m as d,c as l,p as m,r as u};
