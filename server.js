@@ -50,13 +50,15 @@ const server = http.createServer(function (req, res) {
     if (rel === '/' || rel === '') rel = '/index.html';
     let fpath = path.normalize(path.join(DOCROOT, rel));
     if (fpath.indexOf(DOCROOT) !== 0) { res.writeHead(403); return res.end('Forbidden'); }
-    fs.stat(fpath, function (err, st) {
-      if (err || !st.isFile()) fpath = path.join(DOCROOT, 'index.html');
-      const ext = path.extname(fpath).toLowerCase();
-      const type = MIME[ext] || 'application/octet-stream';
-      res.writeHead(200, { 'Content-Type': type, 'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600' });
-      fs.createReadStream(fpath).pipe(res);
-    });
+    if (!fs.existsSync(fpath) && rel.indexOf('/assets/') === 0) fpath = path.join(DOCROOT, path.basename(rel));
+    if (!fs.existsSync(fpath) || !fs.statSync(fpath).isFile()) {
+      if (path.extname(rel)) { res.writeHead(404); return res.end('Not Found'); }
+      fpath = path.join(DOCROOT, 'index.html');
+    }
+    const ext = path.extname(fpath).toLowerCase();
+    const type = MIME[ext] || 'application/octet-stream';
+    res.writeHead(200, { 'Content-Type': type, 'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600' });
+    fs.createReadStream(fpath).pipe(res);
   } catch (e) { res.writeHead(500); res.end('Internal error'); }
 });
 
